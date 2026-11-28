@@ -89,6 +89,12 @@
     .tags{display:block;margin:12px 0 0;padding:0;list-style:none;font:600 .72rem/1.9 'Libre Franklin',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
     .tags li{display:inline;margin:0;padding:0;border:0}
     .tags li+li::before{content:" · ";color:var(--red);font-weight:700}
+    .case{border-top:1px solid var(--hair);padding:22px 0 8px}
+    .case h3{font-size:1.5rem;margin:.1em 0 .6em}
+    dl.facts{margin:0}
+    dl.facts dt{font:700 .7rem 'Libre Franklin',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-top:14px}
+    dl.facts dt:first-child{margin-top:0}
+    dl.facts dd{margin:3px 0 0;font-size:1rem;color:#2a2823}
     #principles .g2 .card h3{font-size:1.15rem}
     .contact-box{border:3px double var(--ink);padding:26px;text-align:center;margin-top:10px}
     .contact-box .sub{margin-left:auto;margin-right:auto}
@@ -303,21 +309,39 @@
     <section id="systems">
       <div class="kicker">03 · Systems</div>
       <h2>Architectures I have built and modernized</h2>
-      <p class="sub">The shape of the problem, the decisions that mattered and the stack behind them.</p>
-      <div class="grid g2">
-        <div class="card"><h3>Custom eCommerce platform</h3>
-          <p><strong>Problem:</strong> unusual subscription rules, with scale and performance requirements off-the-shelf platforms did not meet.<br><strong>Design:</strong> event-sourced, CQRS back end on load-balanced .NET Core in Docker Swarm, with a static React front end.</p>
-          <ul class="tags"><li>.NET Core</li><li>React</li><li>TypeScript</li><li>MongoDB</li><li>Event Sourcing</li><li>CQRS</li><li>Docker Swarm</li></ul></div>
-        <div class="card"><h3>Order automation and management</h3>
-          <p><strong>Problem:</strong> automate order handling across many tenants and third-party systems.<br><strong>Design:</strong> cloud service with back end, front end and integrations; in production for years and serving 180k+ tenant users.</p>
-          <ul class="tags"><li>C#</li><li>.NET Core</li><li>React</li><li>Azure</li><li>SQL Server</li></ul></div>
-        <div class="card"><h3>Business-critical modernization</h3>
-          <p><strong>Problem:</strong> legacy core systems of a large organization holding back delivery.<br><strong>Design:</strong> incremental move to Azure serverless and .NET with search on Elasticsearch, delivered by an agile team I helped coach.</p>
-          <ul class="tags"><li>Azure</li><li>Serverless</li><li>.NET</li><li>TypeScript</li><li>Elasticsearch</li><li>Azure DevOps</li></ul></div>
-        <div class="card"><h3>Legacy .NET to modern platform</h3>
-          <p><strong>Problem:</strong> long-lived ASP.NET MVC systems.<br><strong>Design:</strong> strangler-style migration: carve out seams, move them to .NET Core and cloud one piece at a time, keep the business running throughout.</p>
-          <ul class="tags"><li>ASP.NET MVC</li><li>.NET Core</li><li>Azure</li><li>SQL Server</li></ul></div>
-      </div>
+      <p class="sub">Four case files: the problem, the shape of the solution, the decisions that mattered and what was traded away.</p>
+      <article class="case">
+        <div class="kicker">Case file 01 · Commerce</div>
+        <h3>Custom eCommerce platform</h3>
+        <div class="two">
+          <div><dl class="facts"><dt>The challenge</dt><dd>Subscription-heavy commerce with rules that off-the-shelf platforms could not express, and tight scalability and performance expectations.</dd><dt>The architecture</dt><dd>A static React front end served at the edge of the system, in front of a load-balanced, replicated .NET Core back end running in Docker Swarm. Commands change aggregates; every change is stored as an event, and read models are projected for fast queries (CQRS and event sourcing on MongoDB).</dd><dt>Key decisions</dt><dd>Event sourcing for a complete, replayable history of subscriptions and orders. Separate read models so browsing scales independently of writes. A static front end so the heaviest traffic never touches application servers. Design handed over in Figma so product, design and engineering shared one source of truth.</dd><dt>Trade-offs accepted</dt><dd>Eventual consistency between writes and read models, event versioning discipline, and a steeper learning curve for the team in exchange for auditability and scale.</dd></dl><ul class="tags"><li>React</li><li>TypeScript</li><li>C#</li><li>.NET Core</li><li>MongoDB</li><li>Event Sourcing</li><li>CQRS</li><li>Docker Swarm</li><li>Figma</li></ul></div>
+          <div class="diagram"><svg viewBox="0 0 520 304" role="img" aria-label="Custom eCommerce platform architecture"><defs><marker id="m9869" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#141414"/></marker></defs><g font-family="Source Serif 4,serif" font-size="13" fill="#141414" text-anchor="middle"><rect x="10" y="4" width="500" height="44" fill="#faf7f0" stroke="#141414"/><text x="260" y="30.0">Static React front end</text><path d="M260 48 V86" stroke="#141414" stroke-width="1.6" fill="none" marker-end="url(#m9869)"/><rect x="10" y="88" width="500" height="44" fill="#faf7f0" stroke="#141414" stroke-dasharray="4 3"/><text x="260" y="114.0">Load balancer</text><path d="M260 132 V170" stroke="#141414" stroke-width="1.6" fill="none" marker-end="url(#m9869)"/><rect x="10" y="172" width="500" height="44" fill="#faf7f0" stroke="#141414"/><text x="260" y="198.0">Replicated .NET Core API (Docker Swarm)</text><path d="M260 216 V254" stroke="#141414" stroke-width="1.6" fill="none" marker-end="url(#m9869)"/><rect x="10" y="256" width="160" height="44" fill="#faf7f0" stroke="#141414" stroke-dasharray="4 3"/><text x="90" y="282.0">Commands &amp; aggregates</text><rect x="180" y="256" width="160" height="44" fill="#faf7f0" stroke="#141414" stroke-dasharray="4 3"/><text x="260" y="282.0">Event store (MongoDB)</text><rect x="350" y="256" width="160" height="44" fill="#faf7f0" stroke="#141414" stroke-dasharray="4 3"/><text x="430" y="282.0">Read models</text></g></svg></div>
+        </div>
+      </article>
+      <article class="case">
+        <div class="kicker">Case file 02 · Automation</div>
+        <h3>Order automation and management</h3>
+        <div class="two">
+          <div><dl class="facts"><dt>The challenge</dt><dd>A startup needed to automate order handling for many tenants and connect to several third-party systems, without a large operations team.</dd><dt>The architecture</dt><dd>A multi-tenant cloud service on Azure: a .NET Core back end with workflow logic and integration adapters, a React and TypeScript front end for tenants, and SQL Server as the system of record.</dd><dt>Key decisions</dt><dd>Isolate every third-party system behind an adapter so partner changes stay contained. Keep order processing idempotent and observable so failures can be retried safely. Use managed Azure services to keep operations light for a small team.</dd><dt>Outcome</dt><dd>In production for several years, serving more than 180,000 tenant users.</dd></dl><ul class="tags"><li>C#</li><li>.NET Core</li><li>TypeScript</li><li>React</li><li>Azure</li><li>SQL Server</li></ul></div>
+          <div class="diagram"><svg viewBox="0 0 520 220" role="img" aria-label="Order automation and management architecture"><defs><marker id="m8212" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#141414"/></marker></defs><g font-family="Source Serif 4,serif" font-size="13" fill="#141414" text-anchor="middle"><rect x="10" y="4" width="500" height="44" fill="#faf7f0" stroke="#141414"/><text x="260" y="30.0">Tenants and users (React / TypeScript)</text><path d="M260 48 V86" stroke="#141414" stroke-width="1.6" fill="none" marker-end="url(#m8212)"/><rect x="10" y="88" width="500" height="44" fill="#faf7f0" stroke="#141414" stroke-dasharray="4 3"/><text x="260" y="114.0">Cloud API and workflows (.NET Core on Azure)</text><path d="M260 132 V170" stroke="#141414" stroke-width="1.6" fill="none" marker-end="url(#m8212)"/><rect x="10" y="172" width="245" height="44" fill="#faf7f0" stroke="#141414"/><text x="132" y="198.0">Third-party integration adapters</text><rect x="265" y="172" width="245" height="44" fill="#faf7f0" stroke="#141414"/><text x="388" y="198.0">SQL Server</text></g></svg></div>
+        </div>
+      </article>
+      <article class="case">
+        <div class="kicker">Case file 03 · Modernization</div>
+        <h3>Business-critical modernization</h3>
+        <div class="two">
+          <div><dl class="facts"><dt>The challenge</dt><dd>The most business-critical parts of a large organization&rsquo;s stack were slowing delivery and could not be replaced in one risky release.</dd><dt>The architecture</dt><dd>An incremental move to Azure serverless and .NET, with search served by Elasticsearch, delivered through Azure DevOps pipelines. New capabilities were built beside the old core and traffic moved across gradually.</dd><dt>Key decisions</dt><dd>Strangler-style migration behind a routing facade, so the business kept running throughout. Serverless for event-driven workloads that scale unevenly. A dedicated search layer instead of overloading the transactional database. Delivery practices (Scrum and Kanban, automated pipelines) improved alongside the technology.</dd><dt>My role</dt><dd>Design, DevOps and back-end development, and coaching the team toward agile ways of working.</dd></dl><ul class="tags"><li>Azure</li><li>.NET</li><li>Serverless</li><li>TypeScript</li><li>Elasticsearch</li><li>Azure DevOps</li><li>Scrum</li><li>Kanban</li></ul></div>
+          <div class="diagram"><svg viewBox="0 0 520 220" role="img" aria-label="Business-critical modernization architecture"><defs><marker id="m3059" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#141414"/></marker></defs><g font-family="Source Serif 4,serif" font-size="13" fill="#141414" text-anchor="middle"><rect x="10" y="4" width="500" height="44" fill="#faf7f0" stroke="#141414"/><text x="260" y="30.0">Users and upstream systems</text><path d="M260 48 V86" stroke="#141414" stroke-width="1.6" fill="none" marker-end="url(#m3059)"/><rect x="10" y="88" width="500" height="44" fill="#faf7f0" stroke="#141414" stroke-dasharray="4 3"/><text x="260" y="114.0">Routing facade</text><path d="M260 132 V170" stroke="#141414" stroke-width="1.6" fill="none" marker-end="url(#m3059)"/><rect x="10" y="172" width="160" height="44" fill="#faf7f0" stroke="#141414"/><text x="90" y="198.0">Legacy core (shrinking)</text><rect x="180" y="172" width="160" height="44" fill="#faf7f0" stroke="#141414"/><text x="260" y="198.0">Azure serverless services</text><rect x="350" y="172" width="160" height="44" fill="#faf7f0" stroke="#141414"/><text x="430" y="198.0">Elasticsearch search</text></g></svg></div>
+        </div>
+      </article>
+      <article class="case">
+        <div class="kicker">Case file 04 · Migration</div>
+        <h3>Legacy .NET to a modern platform</h3>
+        <div class="two">
+          <div><dl class="facts"><dt>The challenge</dt><dd>Long-lived ASP.NET MVC applications that the business depended on every day, with growing cost of change.</dd><dt>The architecture</dt><dd>A strangler approach: find the seams, carve out one capability at a time into .NET Core services running in the cloud, and route traffic to the new piece when it is proven.</dd><dt>Key decisions</dt><dd>Migrate by business capability, not by technical layer. Protect behaviour with characterization tests before moving anything. Split the shared database last, once ownership is clear, never as the first step.</dd><dt>Trade-offs accepted</dt><dd>A period of running two systems side by side, in exchange for continuous delivery and no big-bang cutover.</dd></dl><ul class="tags"><li>ASP.NET MVC</li><li>.NET Core</li><li>Azure</li><li>SQL Server</li></ul></div>
+          <div class="diagram"><svg viewBox="0 0 520 304" role="img" aria-label="Legacy .NET to a modern platform architecture"><defs><marker id="m5534" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#141414"/></marker></defs><g font-family="Source Serif 4,serif" font-size="13" fill="#141414" text-anchor="middle"><rect x="10" y="4" width="500" height="44" fill="#faf7f0" stroke="#141414"/><text x="260" y="30.0">Users</text><path d="M260 48 V86" stroke="#141414" stroke-width="1.6" fill="none" marker-end="url(#m5534)"/><rect x="10" y="88" width="500" height="44" fill="#faf7f0" stroke="#141414" stroke-dasharray="4 3"/><text x="260" y="114.0">Facade and routing</text><path d="M260 132 V170" stroke="#141414" stroke-width="1.6" fill="none" marker-end="url(#m5534)"/><rect x="10" y="172" width="245" height="44" fill="#faf7f0" stroke="#141414"/><text x="132" y="198.0">Legacy ASP.NET MVC</text><rect x="265" y="172" width="245" height="44" fill="#faf7f0" stroke="#141414"/><text x="388" y="198.0">New .NET Core services</text><path d="M260 216 V254" stroke="#141414" stroke-width="1.6" fill="none" marker-end="url(#m5534)"/><rect x="10" y="256" width="500" height="44" fill="#faf7f0" stroke="#141414" stroke-dasharray="4 3"/><text x="260" y="282.0">Shared database, split over time</text></g></svg></div>
+        </div>
+      </article>
     </section>
 
     <section id="stack">
