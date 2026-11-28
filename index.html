@@ -5,7 +5,7 @@
   <meta name="color-scheme" content="light" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>An Nguyen — Software Architect &amp; Lead Engineer · .NET, Azure, React</title>
-  <meta name="description" content="Deep technical notes and architecture from An Nguyen: .NET and C#, event sourcing and CQRS, Azure serverless, React and TypeScript, data modeling, DevOps and engineering leadership." />
+  <meta name="description" content="Software architecture knowledge from An Nguyen: principles, styles and patterns, integration, data, cloud, security and reliability, delivery, leadership and AI systems." />
   <meta name="author" content="An Nguyen" />
   <meta property="og:title" content="An Nguyen — Software Architect &amp; Lead Engineer" />
   <meta property="og:description" content="Architecture, code and trade-offs across .NET, Azure, React, data and DevOps." />
@@ -13,7 +13,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Libre+Franklin:wght@500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" />
   <style>
     :root{--paper:#f3eee3;--paper2:#ebe4d5;--ink:#141414;--muted:#4d4a44;--rule:#141414;--hair:#b9b19f;--red:#8a1c1c}
     *{box-sizing:border-box}
@@ -111,9 +110,9 @@
   <header class="masthead"><div class="wrap">
     <div class="meta"><span id="today"></span><span>Software Architecture Edition</span><span>Vietnam · Australia</span></div>
     <div class="title">An Nguyen</div>
-    <div class="tagline">Engineering notes on .NET, Azure, React and applied AI</div>
+    <div class="tagline">Software architecture notes: .NET, Azure, data, delivery and applied AI</div>
   </div></header>
-  <nav><div class="wrap"><ul><li><a href="#depth">Depth</a></li><li><a href="#deep-dives">Deep Dives</a></li><li><a href="#systems">Systems</a></li><li><a href="#stack">Stack</a></li><li><a href="#principles">Principles</a></li><li><a href="#contact">Contact</a></li></ul></div></nav>
+  <nav><div class="wrap"><ul><li><a href="#depth">Depth</a></li><li><a href="#deep-dives">Knowledge</a></li><li><a href="#systems">Systems</a></li><li><a href="#stack">Stack</a></li><li><a href="#principles">Principles</a></li><li><a href="#contact">Contact</a></li></ul></div></nav>
 
   <main class="wrap">
     <header class="front">
@@ -123,7 +122,7 @@
         <p class="deck">A lead full-stack engineer on designing, building and modernizing systems with .NET, Azure and React, and on the details that make them hold up in production: data models, failure modes, performance, applied AI and the people who maintain them.</p>
         <div class="byline">By An Nguyen · Lead full-stack engineer</div>
         <div class="btns">
-          <a class="btn p" href="#deep-dives">Read the deep dives</a>
+          <a class="btn p" href="#deep-dives">Read the knowledge base</a>
           <a class="btn" href="#contact">Get in touch</a>
           <a class="btn" href="https://www.linkedin.com/in/an-nguyen-4885287a" target="_blank" rel="noopener">LinkedIn</a>
         </div>
@@ -133,7 +132,7 @@
         <h4>In this edition</h4>
         <ol class="sans">
           <li><a href="#depth">Where the experience runs deepest</a></li>
-          <li><a href="#deep-dives">Seven deep dives, with code</a></li>
+          <li><a href="#deep-dives">Nine knowledge areas, from principles to AI</a></li>
           <li><a href="#systems">Systems built and modernized</a></li>
           <li><a href="#principles">How I work</a></li>
         </ol>
@@ -157,64 +156,39 @@
 
     <section id="deep-dives">
       <div class="kicker">02 · Deep dives</div>
-      <h2>How I think about the hard parts</h2>
-      <p class="sub">Patterns and trade-offs from real systems, with code. Pick a topic.</p>
+      <h2>What a software architect needs to know</h2>
+      <p class="sub">The decisions, trade-offs and practices behind sound architecture. Pick an area.</p>
 
-      <div class="tabs" role="tablist" aria-label="Deep dive topics">
-        <button class="tab" role="tab" aria-selected="true" aria-controls="p-net" id="t-net">.NET &amp; C#</button>
-        <button class="tab" role="tab" aria-selected="false" aria-controls="p-arch" id="t-arch">Event sourcing &amp; CQRS</button>
-        <button class="tab" role="tab" aria-selected="false" aria-controls="p-azure" id="t-azure">Azure &amp; serverless</button>
-        <button class="tab" role="tab" aria-selected="false" aria-controls="p-front" id="t-front">React &amp; TypeScript</button>
-        <button class="tab" role="tab" aria-selected="false" aria-controls="p-data" id="t-data">Data &amp; search</button>
-        <button class="tab" role="tab" aria-selected="false" aria-controls="p-ops" id="t-ops">Containers &amp; DevOps</button>
-        <button class="tab" role="tab" aria-selected="false" aria-controls="p-ai" id="t-ai">AI &amp; LLMs</button>
+      <div class="tabs" role="tablist" aria-label="Knowledge areas">
+        <button class="tab" role="tab" aria-selected="true" aria-controls="p-foundations" id="t-foundations">Foundations</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p-styles" id="t-styles">Styles &amp; patterns</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p-integration" id="t-integration">Integration</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p-data" id="t-data">Data</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p-cloud" id="t-cloud">Cloud &amp; infra</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p-trust" id="t-trust">Security &amp; reliability</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p-delivery" id="t-delivery">Delivery &amp; governance</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p-lead" id="t-lead">Leadership</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p-ai" id="t-ai">AI systems</button>
       </div>
 
-      <!-- .NET -->
-      <div class="panel on" id="p-net" role="tabpanel" aria-labelledby="t-net">
-        <h3>Back-pressure and concurrency without a framework</h3>
-        <p>For ingest-heavy work (orders, webhooks, imports) I decouple receiving from processing with a bounded <code>Channel&lt;T&gt;</code>. The bound gives natural back-pressure instead of an unbounded queue that eats memory, and <code>Parallel.ForEachAsync</code> caps concurrency against downstream limits.</p>
-        <pre><code class="language-csharp">public sealed class OrderPipeline(ILogger&lt;OrderPipeline&gt; log, IOrderProcessor processor)
-    : BackgroundService
-{
-    private readonly Channel&lt;Order&gt; _queue = Channel.CreateBounded&lt;Order&gt;(
-        new BoundedChannelOptions(1_000) { FullMode = BoundedChannelFullMode.Wait });
-
-    public ValueTask EnqueueAsync(Order order, CancellationToken ct) =&gt;
-        _queue.Writer.WriteAsync(order, ct);
-
-    protected override Task ExecuteAsync(CancellationToken stoppingToken) =&gt;
-        Parallel.ForEachAsync(
-            _queue.Reader.ReadAllAsync(stoppingToken),
-            new ParallelOptions { MaxDegreeOfParallelism = 8, CancellationToken = stoppingToken },
-            async (order, ct) =&gt;
-            {
-                try { await processor.ProcessAsync(order, ct); }
-                catch (Exception ex) when (ex is not OperationCanceledException)
-                {
-                    log.LogError(ex, "Order {OrderId} failed", order.Id);
-                }
-            });
-}</code></pre>
-        <h3>What I watch for in .NET code reviews</h3>
-        <ul>
-          <li><strong>Async correctness:</strong> no <code>.Result</code> or <code>.Wait()</code> on request paths, <code>CancellationToken</code> flowed end to end, <code>ValueTask</code> only where it measurably helps.</li>
-          <li><strong>EF Core:</strong> N+1 queries, tracking on read-only paths (<code>AsNoTracking</code>), missing split queries on large includes, and queries that silently evaluate client-side.</li>
-          <li><strong>HttpClient:</strong> <code>IHttpClientFactory</code> with typed clients, timeouts and resilience policies instead of ad-hoc retries.</li>
-          <li><strong>Allocation hot spots:</strong> <code>Span&lt;T&gt;</code>, pooled buffers and <code>System.Text.Json</code> source generators when profiling shows it matters, never before.</li>
-          <li><strong>Testability:</strong> seams at I/O boundaries, integration tests against a real database (Testcontainers) over heavy mocking.</li>
-        </ul>
+      <div class="panel on" id="p-foundations" role="tabpanel" aria-labelledby="t-foundations">
+<h3>Architecture is the set of decisions that are expensive to change</h3>
+<p>The job is not to draw boxes. It is to find the few decisions that will be costly to reverse, make them deliberately with the people affected, and keep everything else cheap to change. I start from the business outcome, turn it into measurable quality attributes, and let those drive the structure.</p>
+<div class="callout"><b>Principle</b> Every architecture is a set of trade-offs. If a design claims to have none, the trade-offs are hidden, not absent.</div>
+<h3>Quality attributes: the real requirements</h3>
+<table><tr><th>Attribute</th><th>The question I ask</th></tr><tr><td>Performance &amp; scalability</td><td>What load, what latency, and how does it grow over the next two to three years?</td></tr><tr><td>Availability &amp; resilience</td><td>What does an hour of downtime cost, and what must keep working when a dependency fails?</td></tr><tr><td>Security &amp; compliance</td><td>What are we protecting, from whom, and which regulations apply?</td></tr><tr><td>Modifiability</td><td>Which changes do we expect most often, and how many teams does each touch?</td></tr><tr><td>Operability</td><td>Can the team on call understand, observe and fix it at 3 a.m.?</td></tr><tr><td>Cost</td><td>What is the unit cost per user or transaction, and who owns the bill?</td></tr></table>
+<h3>Ways of thinking I rely on</h3>
+<ul><li><strong>Trade-off analysis:</strong> list the candidate options, score them against the attributes that matter, and record why the losers lost.</li><li><strong>Domain-driven design (strategic):</strong> bounded contexts, ubiquitous language and context maps to find the seams in a business before drawing service boundaries.</li><li><strong>Coupling and cohesion:</strong> keep things that change together close, and make dependencies point toward stable abstractions.</li><li><strong>Evolutionary architecture:</strong> automated fitness functions (dependency rules, performance budgets, security checks) guard the intent as the system grows.</li><li><strong>Conway&rsquo;s law:</strong> team structure and system structure mirror each other, so I design both together.</li><li><strong>Reversibility:</strong> prefer decisions that are cheap to undo, and defer the ones that are not until the last responsible moment.</li></ul>
       </div>
 
-      <!-- Architecture -->
-      <div class="panel" id="p-arch" role="tabpanel" aria-labelledby="t-arch">
-        <div class="two">
-          <div>
-            <h3>Why event sourcing, and when not to</h3>
-            <p>I used event sourcing with CQRS on a subscription-heavy commerce platform where the audit trail, temporal queries and independently scalable read models were real requirements. The state of an aggregate is a fold over its events, and read models are projections built from the same stream.</p>
-            <div class="callout"><b>Trade-off:</b> you gain history, replay and flexible projections. You pay with eventual consistency, event versioning and a steeper learning curve. For plain CRUD it is the wrong tool.</div>
-          </div>
-          <div class="diagram">
+      <div class="panel" id="p-styles" role="tabpanel" aria-labelledby="t-styles">
+<div class="two">
+<div>
+<h3>Choose the simplest style that fits the problem</h3>
+<p>Style follows team size, rate of change and operational maturity. A modular monolith with clear internal boundaries is the right answer more often than fashion suggests, and microservices are a response to organizational scale as much as technical scale.</p>
+<div class="callout"><b>Event sourcing and CQRS</b> Worth it when audit history, temporal queries and independently scaled read models are real requirements. You pay with eventual consistency, event versioning and a steeper learning curve. For plain CRUD it is the wrong tool.</div>
+</div>
+<div class="diagram">
             <svg viewBox="0 0 520 300" role="img" aria-label="CQRS and event sourcing flow: commands go to an aggregate, which appends events to an event store; projections build read models queried by the API.">
               <defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#141414"/></marker></defs>
               <g font-family="Inter,sans-serif" font-size="13" fill="#141414" text-anchor="middle">
@@ -232,224 +206,79 @@
               <text x="436" y="102" fill="#4d4a44" font-size="11" font-family="Source Serif 4,serif">events</text>
             </svg>
           </div>
-        </div>
-        <h3>An aggregate as a fold over events</h3>
-        <pre><code class="language-csharp">public abstract record DomainEvent;
-public record OrderPlaced(Guid Id, decimal Total) : DomainEvent;
-public record OrderShipped(Guid Id) : DomainEvent;
-
-public enum OrderStatus { None, Placed, Shipped }
-
-public sealed class Order
-{
-    private readonly List&lt;DomainEvent&gt; _uncommitted = new();
-    public Guid Id { get; private set; }
-    public OrderStatus Status { get; private set; }
-
-    public static Order Rehydrate(IEnumerable&lt;DomainEvent&gt; history)
-    {
-        var order = new Order();
-        foreach (var e in history) order.Apply(e);
-        return order;
-    }
-
-    public void Ship()
-    {
-        if (Status != OrderStatus.Placed)
-            throw new InvalidOperationException("Only placed orders can ship.");
-        Raise(new OrderShipped(Id));
-    }
-
-    private void Raise(DomainEvent e) { Apply(e); _uncommitted.Add(e); }
-
-    private void Apply(DomainEvent e)
-    {
-        switch (e)
-        {
-            case OrderPlaced p: Id = p.Id; Status = OrderStatus.Placed; break;
-            case OrderShipped: Status = OrderStatus.Shipped; break;
-        }
-    }
-
-    public IReadOnlyList&lt;DomainEvent&gt; Uncommitted =&gt; _uncommitted;
-}</code></pre>
-        <h3>Things that bite in production</h3>
-        <ul>
-          <li><strong>Optimistic concurrency:</strong> append with an expected stream version so two writers cannot silently interleave.</li>
-          <li><strong>Event versioning:</strong> upcasters rather than editing history; events are facts.</li>
-          <li><strong>Projections:</strong> idempotent handlers, checkpointed positions, and the ability to rebuild a read model from scratch.</li>
-          <li><strong>Outbox pattern:</strong> publish integration events from the same transaction that records state, never dual-write.</li>
-          <li><strong>Monolith first:</strong> a well-bounded modular monolith beats premature microservices; I split along seams that already hurt.</li>
-        </ul>
+</div>
+<table><tr><th>Style</th><th>Fits when</th><th>Watch out for</th></tr><tr><td>Modular monolith</td><td>One team or a few; domain still being discovered; fast delivery matters</td><td>Boundaries eroding without enforced module rules</td></tr><tr><td>Microservices</td><td>Many autonomous teams; independent scaling and release; mature platform and observability</td><td>Distributed-system cost: latency, consistency, ownership, cost of operating many services</td></tr><tr><td>Event-driven</td><td>Workflows spanning contexts; fan-out; loose temporal coupling</td><td>Hard-to-trace flows, event schema drift, duplicate delivery</td></tr><tr><td>Serverless</td><td>Spiky or low-duty workloads; glue and integration; small teams</td><td>Cold starts, vendor coupling, local development and cost at sustained load</td></tr><tr><td>Hexagonal / clean</td><td>Rich domain logic that must outlive frameworks and databases</td><td>Over-layering for simple problems</td></tr><tr><td>Micro-frontends</td><td>Several teams shipping one product UI independently</td><td>Inconsistent UX, duplicated dependencies, runtime complexity</td></tr></table>
+<h3>Migration and coordination patterns</h3>
+<ul><li><strong>Strangler fig:</strong> migrate legacy systems incrementally behind a facade so the business keeps running throughout.</li><li><strong>Backend-for-frontend and API gateway:</strong> shape interfaces per client, centralize cross-cutting concerns.</li><li><strong>Saga and outbox:</strong> coordinate multi-service workflows and publish events reliably without distributed transactions.</li><li><strong>Anti-corruption layer:</strong> keep a legacy or third-party model from leaking into a clean domain.</li></ul>
       </div>
 
-      <!-- Azure -->
-      <div class="panel" id="p-azure" role="tabpanel" aria-labelledby="t-azure">
-        <h3>Serverless, queue-driven processing</h3>
-        <p>For bursty workloads I put a Service Bus queue in front of Azure Functions: producers stay fast, consumers scale out with load, and poison messages land in a dead-letter queue instead of looping forever. Handlers must be idempotent because delivery is at-least-once.</p>
-        <pre><code class="language-csharp">public class ProcessOrderFunction(IOrderService orders, ILogger&lt;ProcessOrderFunction&gt; log)
-{
-    [Function("ProcessOrder")]
-    public async Task Run(
-        [ServiceBusTrigger("orders", Connection = "ServiceBus")] ServiceBusReceivedMessage msg,
-        ServiceBusMessageActions actions,
-        CancellationToken ct)
-    {
-        var order = msg.Body.ToObjectFromJson&lt;OrderDto&gt;();
-        try
-        {
-            // Idempotent: keyed by order id, safe to run twice
-            await orders.ProcessOnceAsync(order, msg.MessageId, ct);
-            await actions.CompleteMessageAsync(msg, ct);
-        }
-        catch (TransientException ex)
-        {
-            log.LogWarning(ex, "Transient failure, will retry");
-            await actions.AbandonMessageAsync(msg, cancellationToken: ct);
-        }
-        catch (Exception ex)
-        {
-            log.LogError(ex, "Permanent failure, dead-lettering");
-            await actions.DeadLetterMessageAsync(msg, deadLetterReason: ex.GetType().Name, cancellationToken: ct);
-        }
-    }
-}</code></pre>
-        <table>
-          <tr><th>Concern</th><th>How I approach it</th></tr>
-          <tr><td>Messaging</td><td>Service Bus queues and topics, sessions for ordering, dead-letter handling, idempotent consumers</td></tr>
-          <tr><td>Compute</td><td>Functions (isolated worker) for event-driven work, App Service or containers for steady APIs</td></tr>
-          <tr><td>Delivery</td><td>Azure DevOps YAML pipelines, environment promotion, infrastructure as code (Bicep)</td></tr>
-          <tr><td>Config &amp; secrets</td><td>Managed identity and Key Vault, no secrets in app settings or repos</td></tr>
-          <tr><td>Observability</td><td>Application Insights with correlation IDs, structured logs, alerts on dead-letter depth and failure rate</td></tr>
-          <tr><td>Cost</td><td>Consumption vs premium plans chosen from real traffic, not guesswork</td></tr>
-        </table>
+      <div class="panel" id="p-integration" role="tabpanel" aria-labelledby="t-integration">
+<h3>Integration is where architectures succeed or fail</h3>
+<p>Most real systems are an ecosystem of systems. I design the contracts between them first, because a contract outlives any one implementation.</p>
+<table><tr><th>Decision</th><th>Prefer one side when</th><th>Prefer the other when</th></tr><tr><td>Synchronous vs asynchronous</td><td>The caller needs an answer now and the callee is reliable</td><td>Work can be deferred, spikes must be absorbed, or the caller should not fail when the callee does</td></tr><tr><td>REST vs GraphQL vs gRPC</td><td>REST for public, cacheable resources; GraphQL for varied client needs</td><td>gRPC for internal, high-throughput, strongly typed service calls</td></tr><tr><td>Queue vs event stream</td><td>Queues for work distribution and task ownership</td><td>Streams for replay, multiple independent consumers and audit</td></tr><tr><td>Orchestration vs choreography</td><td>Orchestration when a process needs visibility and central control</td><td>Choreography for loosely coupled reactions to facts</td></tr></table>
+<h3>Principles for durable interfaces</h3>
+<ul><li><strong>Contract first:</strong> OpenAPI or schemas as the source of truth, with consumer-driven contract tests in the pipeline.</li><li><strong>Backward-compatible evolution:</strong> additive change by default, explicit versioning and a deprecation policy when it is not.</li><li><strong>Idempotency and retries:</strong> assume at-least-once delivery and make every operation safe to repeat.</li><li><strong>Failure is normal:</strong> timeouts, bulkheads, circuit breakers and dead-letter handling designed in from day one.</li><li><strong>Ownership:</strong> every integration has a named owner, an SLO and documentation.</li><li><strong>Third parties:</strong> isolate vendors behind adapters so a provider change is a contained project.</li></ul>
       </div>
 
-      <!-- Frontend -->
-      <div class="panel" id="p-front" role="tabpanel" aria-labelledby="t-front">
-        <h3>Make impossible states unrepresentable</h3>
-        <p>In React and TypeScript I model UI state as a discriminated union, so the compiler rules out combinations like "loading with an error". Exhaustive checks turn a forgotten case into a build error.</p>
-        <pre><code class="language-typescript">type Remote&lt;T&gt; =
-  | { status: "idle" }
-  | { status: "loading" }
-  | { status: "success"; data: T }
-  | { status: "error"; message: string };
-
-function render&lt;T&gt;(state: Remote&lt;T&gt;, view: (data: T) =&gt; JSX.Element) {
-  switch (state.status) {
-    case "idle":    return null;
-    case "loading": return &lt;Spinner /&gt;;
-    case "success": return view(state.data);
-    case "error":   return &lt;ErrorBanner message={state.message} /&gt;;
-    default: {
-      const _exhaustive: never = state; // compile error if a case is missing
-      return _exhaustive;
-    }
-  }
-}</code></pre>
-        <h3>Choosing a rendering strategy in Next.js</h3>
-        <table>
-          <tr><th>Strategy</th><th>Use it when</th></tr>
-          <tr><td>Static generation</td><td>Content rarely changes and must be fast and cheap to serve (marketing, docs)</td></tr>
-          <tr><td>Incremental regeneration</td><td>Catalogue-style pages that change occasionally and can be a little stale</td></tr>
-          <tr><td>Server rendering</td><td>Personalized or frequently changing pages that need SEO or first-paint speed</td></tr>
-          <tr><td>Client rendering</td><td>Authenticated app shells where SEO does not matter</td></tr>
-        </table>
-        <ul>
-          <li><strong>State:</strong> server state (React Query style caching) kept separate from UI state, with as little global state as possible.</li>
-          <li><strong>Performance:</strong> measure with the profiler first; code-splitting, memoization only where it pays, virtualized long lists, image and font discipline.</li>
-          <li><strong>Architecture:</strong> feature-based folders, a typed API client generated from OpenAPI or GraphQL schema, and micro-frontends only when team boundaries demand them.</li>
-          <li><strong>Quality:</strong> accessibility from the start, component tests with Testing Library, a handful of end-to-end tests on critical flows.</li>
-        </ul>
-      </div>
-
-      <!-- Data -->
       <div class="panel" id="p-data" role="tabpanel" aria-labelledby="t-data">
-        <h3>Read the plan, then shape the index</h3>
-        <p>Most slow queries are index problems. I start from the execution plan, find the scan or key lookup, and design an index around the actual predicate and projection. A covering index with a filter keeps it small.</p>
-        <pre><code class="language-sql">-- Hot query: a customer's open orders, newest first
-SELECT OrderId, Total, CreatedAt
-FROM dbo.Orders
-WHERE CustomerId = @CustomerId AND Status = 'Open'
-ORDER BY CreatedAt DESC;
-
--- Covering, filtered index: seek on the predicate, no key lookup, small footprint
-CREATE NONCLUSTERED INDEX IX_Orders_Customer_Open
-ON dbo.Orders (CustomerId, CreatedAt DESC)
-INCLUDE (Total)
-WHERE Status = 'Open';</code></pre>
-        <h3>Search relevance in Elasticsearch</h3>
-        <p>Search is a product feature, so I tune it: analyzers per language, field boosts, and <code>filter</code> context for exact constraints so they are cached and do not affect scoring.</p>
-        <pre><code class="language-json">{
-  "query": {
-    "bool": {
-      "must": [
-        { "multi_match": { "query": "wireless headphones",
-            "fields": ["title^3", "brand^2", "description"], "fuzziness": "AUTO" } }
-      ],
-      "filter": [
-        { "term":  { "inStock": true } },
-        { "range": { "price": { "lte": 200 } } }
-      ]
-    }
-  }
-}</code></pre>
-        <ul>
-          <li><strong>Relational:</strong> normalized by default, denormalize on measured need; transactions, isolation levels and deadlock analysis; migrations that are safe on live data.</li>
-          <li><strong>PostgreSQL:</strong> JSONB with GIN indexes, partial indexes, CTEs and window functions.</li>
-          <li><strong>MongoDB:</strong> document shapes driven by access patterns, and as the event store or read-model store in CQRS systems.</li>
-          <li><strong>Choosing:</strong> the right store per job (polyglot persistence), but only when the operational cost is justified.</li>
-        </ul>
+<h3>Data outlives code, so data decisions are the heaviest</h3>
+<p>I begin with ownership, consistency needs and access patterns, then choose storage. A single well-run relational database beats five stores nobody can operate, and polyglot persistence is justified only when the operational cost is paid back.</p>
+<div class="grid g3">
+<div class="card"><h3>Consistency</h3><p>Strong where money or inventory is involved, eventual where users can tolerate lag. Reason with CAP and PACELC trade-offs and make staleness explicit in the product.</p></div>
+<div class="card"><h3>Scale</h3><p>Read replicas and caching first, then partitioning or sharding by a key that matches access patterns, accepting cross-shard query limits.</p></div>
+<div class="card"><h3>Ownership</h3><p>One writer per dataset. Others consume through APIs, events or change data capture, never by reaching into another team&rsquo;s tables.</p></div>
+</div>
+<table><tr><th>Need</th><th>Typical choice</th><th>Reason</th></tr><tr><td>Transactions and relational integrity</td><td>SQL Server or PostgreSQL</td><td>Mature, strong guarantees, rich querying</td></tr><tr><td>Flexible documents, aggregates</td><td>MongoDB or document stores</td><td>Shapes that follow access patterns</td></tr><tr><td>Full-text and relevance search</td><td>Elasticsearch or similar</td><td>Analyzers, ranking, faceting</td></tr><tr><td>Low-latency lookups and caching</td><td>In-memory cache</td><td>Protect the primary store, with explicit invalidation rules</td></tr><tr><td>Analytics and reporting</td><td>Warehouse or lakehouse fed by CDC</td><td>Keep heavy queries off the operational database</td></tr></table>
+<h3>Also on my checklist</h3>
+<ul><li>Schema evolution and zero-downtime migrations, with expand-and-contract changes.</li><li>Backup, restore testing, retention and the recovery objectives the business actually needs.</li><li>Data governance: classification, access control, residency, auditability and the right to erasure.</li><li>Multi-tenancy model (shared, pooled or isolated) chosen from isolation, cost and noisy-neighbour needs.</li></ul>
       </div>
 
-      <!-- Ops -->
-      <div class="panel" id="p-ops" role="tabpanel" aria-labelledby="t-ops">
-        <h3>Containers that can be operated</h3>
-        <p>I have run load-balanced .NET Core services in Docker Swarm and Kubernetes. The goal is the same in both: health checks that mean something, limits that protect neighbours, and rollouts that do not drop traffic.</p>
-        <pre><code class="language-yaml">apiVersion: apps/v1
-kind: Deployment
-metadata: { name: orders-api }
-spec:
-  replicas: 3
-  strategy:
-    rollingUpdate: { maxUnavailable: 0, maxSurge: 1 }
-  selector: { matchLabels: { app: orders-api } }
-  template:
-    metadata: { labels: { app: orders-api } }
-    spec:
-      containers:
-        - name: api
-          image: registry.example.com/orders-api:1.4.2
-          ports: [{ containerPort: 8080 }]
-          resources:
-            requests: { cpu: 200m, memory: 256Mi }
-            limits:   { memory: 512Mi }
-          readinessProbe: { httpGet: { path: /health/ready, port: 8080 } }
-          livenessProbe:  { httpGet: { path: /health/live,  port: 8080 } }</code></pre>
-        <ul>
-          <li><strong>CI/CD:</strong> GitLab CI and Azure DevOps pipelines: build, test, scan, push, deploy, with trunk-based or short-lived branches and automated rollbacks.</li>
-          <li><strong>Docker:</strong> multi-stage builds, small non-root images, pinned base images.</li>
-          <li><strong>Observability:</strong> the three pillars (logs, metrics, traces), correlation IDs across services, alerts on symptoms users feel.</li>
-          <li><strong>Resilience:</strong> timeouts, retries with jitter, circuit breakers, bulkheads, and graceful degradation.</li>
-        </ul>
+      <div class="panel" id="p-cloud" role="tabpanel" aria-labelledby="t-cloud">
+<h3>Cloud is an operating model, not a hosting location</h3>
+<p>On Azure I design for the whole lifecycle: governance and landing zones, identity, networking, deployment, cost and recovery, rather than a set of services.</p>
+<table><tr><th>Concern</th><th>Architectural stance</th></tr><tr><td>Landing zone &amp; governance</td><td>Subscriptions, management groups, policy and naming defined up front so teams move fast inside guard rails</td></tr><tr><td>Compute choice</td><td>Functions for event-driven glue, App Service or containers for steady APIs, Kubernetes only when its operational weight is justified</td></tr><tr><td>Networking &amp; identity</td><td>Private connectivity, least privilege, managed identities and no long-lived secrets</td></tr><tr><td>Resilience &amp; DR</td><td>Availability zones by default, multi-region only where recovery objectives (RTO / RPO) justify the cost, and rehearsed failover</td></tr><tr><td>Infrastructure as code</td><td>Everything reproducible and reviewed, with drift detection and environments created from the same definitions</td></tr><tr><td>Cost (FinOps)</td><td>Tagging, budgets and unit economics, so cost is a design input, not a month-end surprise</td></tr><tr><td>Portability</td><td>Accept managed-service coupling where it pays; isolate it behind clear boundaries where an exit may matter</td></tr></table>
+<div class="callout"><b>Rule of thumb</b> Buy or use managed services for undifferentiated work; build only what differentiates the business. Every component you run is a component you must patch, monitor and staff.</div>
       </div>
 
-      <!-- AI -->
+      <div class="panel" id="p-trust" role="tabpanel" aria-labelledby="t-trust">
+<div class="two">
+<div>
+<h3>Security by design</h3>
+<ul><li><strong>Threat modelling</strong> early (STRIDE-style), focused on assets, trust boundaries and abuse cases.</li><li><strong>Zero trust:</strong> authenticate and authorize every call, segment networks, assume breach.</li><li><strong>Identity:</strong> centralized identity with OAuth 2.0 and OpenID Connect, short-lived tokens, least privilege.</li><li><strong>Supply chain:</strong> dependency scanning, signed artifacts, minimal images and reviewed pipelines.</li><li><strong>Data protection:</strong> encryption in transit and at rest, key management, and PII kept out of logs.</li><li><strong>Compliance as code:</strong> controls verified continuously rather than at audit time.</li></ul>
+</div>
+<div>
+<h3>Reliability as a product feature</h3>
+<ul><li><strong>SLIs, SLOs and error budgets</strong> turn &ldquo;be reliable&rdquo; into a negotiated, measurable trade-off with product.</li><li><strong>Resilience patterns:</strong> timeouts, retries with jitter, circuit breakers, bulkheads, graceful degradation.</li><li><strong>Observability:</strong> logs, metrics and traces tied together by correlation IDs; alert on symptoms users feel.</li><li><strong>Capacity and performance:</strong> load models, soak and stress tests, and headroom planned ahead.</li><li><strong>Failure practice:</strong> game days, chaos experiments and blameless post-incident reviews that change the system.</li><li><strong>Operability:</strong> runbooks, safe deploys and fast rollback as part of the definition of done.</li></ul>
+</div>
+</div>
+      </div>
+
+      <div class="panel" id="p-delivery" role="tabpanel" aria-labelledby="t-delivery">
+<h3>Architecture only matters if it ships and stays healthy</h3>
+<table><tr><th>Area</th><th>Practice</th></tr><tr><td>Decisions</td><td>Architecture Decision Records: context, options, decision, consequences. Short, versioned with the code, never lost in chat.</td></tr><tr><td>Communication</td><td>C4 model diagrams at the right level for each audience, kept as living documents.</td></tr><tr><td>Delivery</td><td>Trunk-based development, small batches, automated pipelines, feature flags and progressive rollout.</td></tr><tr><td>Quality gates</td><td>Automated tests at the right layers, static analysis, security scans and fitness functions in CI.</td></tr><tr><td>Technical debt</td><td>Make it visible, quantify its interest, and budget repayment alongside features instead of in a &ldquo;someday&rdquo; backlog.</td></tr><tr><td>Build vs buy</td><td>Score on differentiation, total cost of ownership, exit cost and team capacity.</td></tr><tr><td>Standards</td><td>A tech radar and paved roads: opinionated defaults teams can leave when they have a reason.</td></tr><tr><td>Review</td><td>Lightweight architecture reviews that coach early, not gates that block late.</td></tr></table>
+<div class="callout"><b>Governance</b> The best governance is a clear default that is easier to follow than to avoid, plus a fast path to challenge it.</div>
+      </div>
+
+      <div class="panel" id="p-lead" role="tabpanel" aria-labelledby="t-lead">
+<h3>Most architecture failures are communication failures</h3>
+<div class="grid g2">
+<div class="card"><h3>Translate both ways</h3><p>Turn business goals into technical constraints, and technical risk into cost, time and customer impact that executives can weigh.</p></div>
+<div class="card"><h3>Influence without authority</h3><p>Earn trust by being useful: prototypes, written options, honest uncertainty, and credit shared with the team.</p></div>
+<div class="card"><h3>Grow other architects</h3><p>Mentor through code and design reviews, rotate people through decisions, and make the reasoning visible so the next person can decide without me.</p></div>
+<div class="card"><h3>Stay hands-on</h3><p>Write code, read production, and sit in incidents. An architect who stops touching the system starts designing fiction.</p></div>
+<div class="card"><h3>Plan and prioritize</h3><p>Roadmaps tied to outcomes, sequencing that retires the biggest risks first, and the courage to say &ldquo;not yet&rdquo;.</p></div>
+<div class="card"><h3>Build teams</h3><p>Hiring, onboarding and team topologies that match the architecture, with stream-aligned teams and a platform that serves them.</p></div>
+</div>
+      </div>
+
       <div class="panel" id="p-ai" role="tabpanel" aria-labelledby="t-ai">
-        <h3>LLMs as a component, not magic</h3>
-        <p>I treat a model like any unreliable, metered, slow dependency: give it narrow tools, validate everything it returns, cap its cost and measure its quality. The interesting engineering is the system around the model.</p>
-        <div class="two">
-          <div>
-            <ul>
-              <li><strong>Tool use and agents:</strong> small, typed tools with clear descriptions; a bounded loop with a turn limit; the model proposes, your code decides.</li>
-              <li><strong>Retrieval (RAG):</strong> chunking by structure, hybrid search (keyword + vector), metadata filters, reranking, and citations so answers can be checked.</li>
-              <li><strong>Structured output:</strong> JSON schemas and validation at the boundary, with retries on malformed output rather than trusting it.</li>
-              <li><strong>Evaluation:</strong> a golden set of real cases, automated regression runs on every prompt or model change, and LLM-as-judge only where calibrated against humans.</li>
-              <li><strong>Cost and latency:</strong> prompt caching, the smallest model that passes the evals, streaming, and batching for offline work.</li>
-              <li><strong>Safety:</strong> treat retrieved text and tool results as untrusted input (prompt injection), least-privilege tools, human approval for destructive actions, and PII kept out of prompts.</li>
-            </ul>
-          </div>
-          <div class="diagram">
+<div class="two">
+<div>
+<h3>AI is a component with unusual properties</h3>
+<p>Models are probabilistic, metered, slow and change underneath you. I architect around those facts: narrow responsibilities, validated outputs, measured quality and a human wherever a wrong answer is expensive.</p>
+<ul><li><strong>Where it fits:</strong> start from the user problem; use AI where tolerance for error and value of automation justify it.</li><li><strong>Pattern choice:</strong> a plain prompt first, then retrieval (RAG) for private knowledge, tools and agents for actions, and fine-tuning only when evals show the gap.</li><li><strong>Evaluation:</strong> golden datasets and automated regression runs on every prompt or model change.</li><li><strong>Cost and latency:</strong> smallest model that passes the evals, caching, streaming and batching.</li></ul>
+</div>
+<div class="diagram">
             <svg viewBox="0 0 520 300" role="img" aria-label="Retrieval-augmented generation flow: a question is embedded, relevant chunks are retrieved from a vector and keyword index, the model answers with citations, and the output is validated.">
               <defs><marker id="b" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#141414"/></marker></defs>
               <g font-family="Inter,sans-serif" font-size="13" fill="#141414" text-anchor="middle">
@@ -466,76 +295,8 @@ spec:
               <text x="338" y="36" fill="#4d4a44" font-size="11" font-family="Source Serif 4,serif">hybrid</text>
             </svg>
           </div>
-        </div>
-        <h3>A bounded tool-use loop (TypeScript)</h3>
-        <pre><code class="language-typescript">import Anthropic from "@anthropic-ai/sdk";
-
-const client = new Anthropic();
-const MAX_TURNS = 6;
-
-const tools: Anthropic.Tool[] = [{
-  name: "get_order_status",
-  description: "Look up the status of an order by its id.",
-  input_schema: {
-    type: "object",
-    properties: { orderId: { type: "string" } },
-    required: ["orderId"],
-  },
-}];
-
-export async function answer(question: string, run: (name: string, input: any) =&gt; Promise&lt;unknown&gt;) {
-  const messages: Anthropic.MessageParam[] = [{ role: "user", content: question }];
-
-  for (let turn = 0; turn &lt; MAX_TURNS; turn++) {
-    const res = await client.messages.create({
-      model: "claude-sonnet-5-5",
-      max_tokens: 1024,
-      tools,
-      messages,
-    });
-
-    if (res.stop_reason !== "tool_use") {
-      return res.content.flatMap(b =&gt; (b.type === "text" ? [b.text] : [])).join("");
-    }
-
-    messages.push({ role: "assistant", content: res.content });
-    const results: Anthropic.ToolResultBlockParam[] = [];
-    for (const block of res.content) {
-      if (block.type !== "tool_use") continue;
-      try {
-        const out = await run(block.name, block.input);   // your code validates and authorizes
-        results.push({ type: "tool_result", tool_use_id: block.id, content: JSON.stringify(out) });
-      } catch (e) {
-        results.push({ type: "tool_result", tool_use_id: block.id, content: String(e), is_error: true });
-      }
-    }
-    messages.push({ role: "user", content: results });
-  }
-  throw new Error("Tool loop exceeded turn limit");
-}</code></pre>
-        <h3>Hybrid retrieval in PostgreSQL</h3>
-        <p>For many products, Postgres with <code>pgvector</code> and full-text search is enough, with no separate vector database to operate. I combine both rankings and filter by metadata (tenant, permissions) in the same query.</p>
-        <pre><code class="language-sql">-- Vector similarity (cosine) and keyword rank, fused with reciprocal rank
-WITH semantic AS (
-  SELECT id, ROW_NUMBER() OVER (ORDER BY embedding &lt;=&gt; @query_embedding) AS rnk
-  FROM chunks WHERE tenant_id = @tenant
-  ORDER BY embedding &lt;=&gt; @query_embedding LIMIT 20
-), keyword AS (
-  SELECT id, ROW_NUMBER() OVER (ORDER BY ts_rank_cd(tsv, q) DESC) AS rnk
-  FROM chunks, websearch_to_tsquery('english', @query_text) q
-  WHERE tenant_id = @tenant AND tsv @@ q
-  ORDER BY ts_rank_cd(tsv, q) DESC LIMIT 20
-)
-SELECT c.id, c.content,
-       COALESCE(1.0 / (60 + s.rnk), 0) + COALESCE(1.0 / (60 + k.rnk), 0) AS score
-FROM chunks c
-LEFT JOIN semantic s USING (id)
-LEFT JOIN keyword  k USING (id)
-WHERE s.id IS NOT NULL OR k.id IS NOT NULL
-ORDER BY score DESC
-LIMIT 8;</code></pre>
-        <div class="callout"><b>My rule of thumb:</b> start with the simplest thing that works (one prompt, no agent), add retrieval or tools only when evals show a gap, and keep a human in the loop wherever a wrong answer is expensive.</div>
-        <ul class="tags"><li>Claude API</li><li>Tool use</li><li>RAG</li><li>pgvector</li><li>Embeddings</li><li>Prompt engineering</li><li>Evals</li><li>Prompt caching</li><li>MCP</li><li>AI-assisted development</li></ul>
+</div>
+<table><tr><th>Risk</th><th>Architectural control</th></tr><tr><td>Prompt injection and untrusted content</td><td>Treat retrieved text and tool output as untrusted; least-privilege tools; confirmation for destructive actions</td></tr><tr><td>Hallucination</td><td>Grounding with citations, output validation, and a clear &ldquo;I do not know&rdquo; path</td></tr><tr><td>Data privacy</td><td>Minimize and redact PII, tenant-scoped retrieval, clear provider data terms</td></tr><tr><td>Vendor and model churn</td><td>An abstraction over providers, versioned prompts and an evaluation suite that makes switching safe</td></tr><tr><td>Governance</td><td>Logging, human review loops, ownership of model behavior and an incident process for AI failures</td></tr></table>
       </div>
     </section>
 
@@ -597,17 +358,9 @@ LIMIT 8;</code></pre>
     </section>
   </main>
   <footer><div class="wrap">© <span id="yr"></span> An Nguyen · Printed on the web</div></footer>
-
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/csharp.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/typescript.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/sql.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/yaml.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/json.min.js"></script>
   <script>
     document.getElementById("yr").textContent = new Date().getFullYear();
     document.getElementById("today").textContent = new Date().toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
-    if (window.hljs) hljs.highlightAll();
     var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
     function show(tab) {
       tabs.forEach(function (t) {
