@@ -88,8 +88,8 @@
       <div>
         <div class="kicker">Software architect · Lead full-stack engineer</div>
         <h1>Deep in the stack, from <em>the database to the browser</em>.</h1>
-        <p class="lead">I design, build and modernize systems on .NET, Azure and React, and I care about the details that make them hold up in production: data models, failure modes, performance and the people who maintain them.</p>
-        <div class="term" aria-hidden="true"><span class="p">$</span> whoami<br>An Nguyen — lead full-stack engineer, Vietnam / Australia<br><span class="p">$</span> stack --core<br><span class="k">C#</span> · <span class="k">.NET</span> · <span class="k">TypeScript</span> · <span class="k">React</span> · <span class="k">Azure</span> · <span class="k">SQL Server</span> · <span class="k">PostgreSQL</span><br><span class="p">$</span> focus<br><span class="s">"architecture, distributed systems, performance, delivery"</span></div>
+        <p class="lead">I design, build and modernize systems on .NET, Azure and React, and I care about the details that make them hold up in production: data models, failure modes, performance, applied AI and the people who maintain them.</p>
+        <div class="term" aria-hidden="true"><span class="p">$</span> whoami<br>An Nguyen — lead full-stack engineer, Vietnam / Australia<br><span class="p">$</span> stack --core<br><span class="k">C#</span> · <span class="k">.NET</span> · <span class="k">TypeScript</span> · <span class="k">React</span> · <span class="k">Azure</span> · <span class="k">SQL Server</span> · <span class="k">PostgreSQL</span> · <span class="k">LLMs</span><br><span class="p">$</span> focus<br><span class="s">"architecture, distributed systems, performance, delivery"</span></div>
         <div class="btns">
           <a class="btn p" href="#deep-dives">Read the deep dives</a>
           <a class="btn" href="#contact">Get in touch</a>
@@ -109,6 +109,7 @@
         <div class="card"><div class="years">14+ yrs</div><h3>JavaScript / TypeScript</h3><p>Browser and Node.js, React and Next.js, typed front ends that stay maintainable.</p><div class="bar"><i style="width:90%"></i></div></div>
         <div class="card"><div class="years">8+ yrs</div><h3>Azure</h3><p>Functions, Service Bus, storage, App Service, Azure DevOps pipelines and infrastructure as code.</p><div class="bar"><i style="width:80%"></i></div></div>
         <div class="card"><div class="years">∞</div><h3>Architecture</h3><p>Event sourcing, CQRS, microservices, serverless and modular monoliths, and knowing when each is the wrong choice.</p><div class="bar"><i style="width:90%"></i></div></div>
+        <div class="card"><div class="years">AI</div><h3>AI engineering &amp; LLMs</h3><p>Building LLM-powered features: tool use and agents, retrieval (RAG), structured output, evaluation and cost control, wired into real .NET and TypeScript systems.</p><div class="bar"><i style="width:75%"></i></div></div>
         <div class="card"><div class="years">6+ yrs</div><h3>Technical leadership</h3><p>Code review, mentoring, hiring, agile delivery and keeping a codebase healthy as a team grows.</p><div class="bar"><i style="width:70%"></i></div></div>
       </div>
     </section>
@@ -125,6 +126,7 @@
         <button class="tab" role="tab" aria-selected="false" aria-controls="p-front" id="t-front">React &amp; TypeScript</button>
         <button class="tab" role="tab" aria-selected="false" aria-controls="p-data" id="t-data">Data &amp; search</button>
         <button class="tab" role="tab" aria-selected="false" aria-controls="p-ops" id="t-ops">Containers &amp; DevOps</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p-ai" id="t-ai">AI &amp; LLMs</button>
       </div>
 
       <!-- .NET -->
@@ -390,6 +392,110 @@ spec:
           <li><strong>Resilience:</strong> timeouts, retries with jitter, circuit breakers, bulkheads, and graceful degradation.</li>
         </ul>
       </div>
+
+      <!-- AI -->
+      <div class="panel" id="p-ai" role="tabpanel" aria-labelledby="t-ai">
+        <h3>LLMs as a component, not magic</h3>
+        <p>I treat a model like any unreliable, metered, slow dependency: give it narrow tools, validate everything it returns, cap its cost and measure its quality. The interesting engineering is the system around the model.</p>
+        <div class="two">
+          <div>
+            <ul>
+              <li><strong>Tool use and agents:</strong> small, typed tools with clear descriptions; a bounded loop with a turn limit; the model proposes, your code decides.</li>
+              <li><strong>Retrieval (RAG):</strong> chunking by structure, hybrid search (keyword + vector), metadata filters, reranking, and citations so answers can be checked.</li>
+              <li><strong>Structured output:</strong> JSON schemas and validation at the boundary, with retries on malformed output rather than trusting it.</li>
+              <li><strong>Evaluation:</strong> a golden set of real cases, automated regression runs on every prompt or model change, and LLM-as-judge only where calibrated against humans.</li>
+              <li><strong>Cost and latency:</strong> prompt caching, the smallest model that passes the evals, streaming, and batching for offline work.</li>
+              <li><strong>Safety:</strong> treat retrieved text and tool results as untrusted input (prompt injection), least-privilege tools, human approval for destructive actions, and PII kept out of prompts.</li>
+            </ul>
+          </div>
+          <div class="diagram">
+            <svg viewBox="0 0 520 300" role="img" aria-label="Retrieval-augmented generation flow: a question is embedded, relevant chunks are retrieved from a vector and keyword index, the model answers with citations, and the output is validated.">
+              <defs><marker id="b" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#5eead4"/></marker></defs>
+              <g font-family="Inter,sans-serif" font-size="13" fill="#e6e9f2" text-anchor="middle">
+                <rect x="10" y="20" width="120" height="46" rx="10" fill="#131a2e" stroke="#818cf8"/><text x="70" y="48">Question</text>
+                <rect x="200" y="20" width="130" height="46" rx="10" fill="#131a2e" stroke="#5eead4"/><text x="265" y="48">Retrieve</text>
+                <rect x="390" y="20" width="120" height="46" rx="10" fill="#131a2e" stroke="#818cf8"/><text x="450" y="48">Index</text>
+                <rect x="200" y="130" width="130" height="46" rx="10" fill="#131a2e" stroke="#5eead4"/><text x="265" y="158">LLM + context</text>
+                <rect x="200" y="230" width="130" height="46" rx="10" fill="#131a2e" stroke="#5eead4"/><text x="265" y="258">Validate</text>
+                <rect x="10" y="230" width="120" height="46" rx="10" fill="#131a2e" stroke="#818cf8"/><text x="70" y="258">Answer + cites</text>
+              </g>
+              <g stroke="#5eead4" stroke-width="1.6" fill="none" marker-end="url(#b)">
+                <path d="M130 43 H198"/><path d="M330 43 H388"/><path d="M265 66 V128"/><path d="M265 176 V228"/><path d="M200 253 H132"/>
+              </g>
+              <text x="338" y="36" fill="#9aa5c0" font-size="11" font-family="JetBrains Mono,monospace">hybrid</text>
+            </svg>
+          </div>
+        </div>
+        <h3>A bounded tool-use loop (TypeScript)</h3>
+        <pre><code class="language-typescript">import Anthropic from "@anthropic-ai/sdk";
+
+const client = new Anthropic();
+const MAX_TURNS = 6;
+
+const tools: Anthropic.Tool[] = [{
+  name: "get_order_status",
+  description: "Look up the status of an order by its id.",
+  input_schema: {
+    type: "object",
+    properties: { orderId: { type: "string" } },
+    required: ["orderId"],
+  },
+}];
+
+export async function answer(question: string, run: (name: string, input: any) =&gt; Promise&lt;unknown&gt;) {
+  const messages: Anthropic.MessageParam[] = [{ role: "user", content: question }];
+
+  for (let turn = 0; turn &lt; MAX_TURNS; turn++) {
+    const res = await client.messages.create({
+      model: "claude-sonnet-5-5",
+      max_tokens: 1024,
+      tools,
+      messages,
+    });
+
+    if (res.stop_reason !== "tool_use") {
+      return res.content.flatMap(b =&gt; (b.type === "text" ? [b.text] : [])).join("");
+    }
+
+    messages.push({ role: "assistant", content: res.content });
+    const results: Anthropic.ToolResultBlockParam[] = [];
+    for (const block of res.content) {
+      if (block.type !== "tool_use") continue;
+      try {
+        const out = await run(block.name, block.input);   // your code validates and authorizes
+        results.push({ type: "tool_result", tool_use_id: block.id, content: JSON.stringify(out) });
+      } catch (e) {
+        results.push({ type: "tool_result", tool_use_id: block.id, content: String(e), is_error: true });
+      }
+    }
+    messages.push({ role: "user", content: results });
+  }
+  throw new Error("Tool loop exceeded turn limit");
+}</code></pre>
+        <h3>Hybrid retrieval in PostgreSQL</h3>
+        <p>For many products, Postgres with <code>pgvector</code> and full-text search is enough, with no separate vector database to operate. I combine both rankings and filter by metadata (tenant, permissions) in the same query.</p>
+        <pre><code class="language-sql">-- Vector similarity (cosine) and keyword rank, fused with reciprocal rank
+WITH semantic AS (
+  SELECT id, ROW_NUMBER() OVER (ORDER BY embedding &lt;=&gt; @query_embedding) AS rnk
+  FROM chunks WHERE tenant_id = @tenant
+  ORDER BY embedding &lt;=&gt; @query_embedding LIMIT 20
+), keyword AS (
+  SELECT id, ROW_NUMBER() OVER (ORDER BY ts_rank_cd(tsv, q) DESC) AS rnk
+  FROM chunks, websearch_to_tsquery('english', @query_text) q
+  WHERE tenant_id = @tenant AND tsv @@ q
+  ORDER BY ts_rank_cd(tsv, q) DESC LIMIT 20
+)
+SELECT c.id, c.content,
+       COALESCE(1.0 / (60 + s.rnk), 0) + COALESCE(1.0 / (60 + k.rnk), 0) AS score
+FROM chunks c
+LEFT JOIN semantic s USING (id)
+LEFT JOIN keyword  k USING (id)
+WHERE s.id IS NOT NULL OR k.id IS NOT NULL
+ORDER BY score DESC
+LIMIT 8;</code></pre>
+        <div class="callout"><b>My rule of thumb:</b> start with the simplest thing that works (one prompt, no agent), add retrieval or tools only when evals show a gap, and keep a human in the loop wherever a wrong answer is expensive.</div>
+        <ul class="tags"><li>Claude API</li><li>Tool use</li><li>RAG</li><li>pgvector</li><li>Embeddings</li><li>Prompt engineering</li><li>Evals</li><li>Prompt caching</li><li>MCP</li><li>AI-assisted development</li></ul>
+      </div>
     </section>
 
     <section id="systems">
@@ -421,7 +527,8 @@ spec:
         <div class="card"><h3>Frontend</h3><ul class="tags"><li>React</li><li>Next.js</li><li>Figma</li><li>Material Design</li></ul></div>
         <div class="card"><h3>Data</h3><ul class="tags"><li>SQL Server</li><li>PostgreSQL</li><li>MongoDB</li><li>Elasticsearch</li><li>Event Sourcing</li><li>CQRS</li></ul></div>
         <div class="card"><h3>Cloud &amp; DevOps</h3><ul class="tags"><li>Azure</li><li>Azure DevOps</li><li>GitLab</li><li>Docker</li><li>Kubernetes</li></ul></div>
-        <div class="card"><h3>Practice</h3><ul class="tags"><li>Code review</li><li>Mentoring</li><li>Recruiting</li><li>Scrum / Kanban</li><li>SEO</li><li>Product thinking</li></ul></div>
+        <div class="card"><h3>AI</h3><ul class="tags"><li>Claude API</li><li>LLM tool use</li><li>RAG</li><li>pgvector</li><li>Prompt engineering</li><li>Evals</li><li>MCP</li></ul></div>
+        <div class="card"><h3>Practice</h3><ul class="tags"><li>Code review</li><li>AI-assisted coding</li><li>Mentoring</li><li>Recruiting</li><li>Scrum / Kanban</li><li>SEO</li><li>Product thinking</li></ul></div>
       </div>
     </section>
 
