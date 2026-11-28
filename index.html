@@ -1,685 +1,156 @@
 <!DOCTYPE html>
-<html
-  lang="en"
-  class="js no-touch cssanimations csstransforms csstransforms3d csstransitions"
->
-  <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <title>
-      An Nguyen - Full-Stack Web Developer / React / JavaScript / C# / .NET /
-      Azure
-    </title>
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
-    />
-    <meta name="description" content="Experienced full-stack developer" />
-    <meta
-      name="keywords"
-      content="c#, .NET, Microsoft, Azure, React, Javascript, Freelancer, Consultant, Full-Stack, SQL Server, MongoDB"
-    />
-    <meta name="author" content="An Nguyen" />
-    <link rel="stylesheet" href="./normalize.css" type="text/css" />
-    <link rel="stylesheet" href="./bootstrap.min.css" type="text/css" />
-    <link rel="stylesheet" href="./owl.carousel.css" type="text/css" />
-    <link rel="stylesheet" href="./main.css" type="text/css" />
-    <script src="./modernizr.custom.js"></script>
-    <style>
-      .Typewriter__cursor {
-        -webkit-animation: Typewriter-cursor 1s infinite;
-        animation: Typewriter-cursor 1s infinite;
-        margin-left: 1px;
-      }
-      @-webkit-keyframes Typewriter-cursor {
-        0% {
-          opacity: 0;
-        }
-        50% {
-          opacity: 1;
-        }
-        100% {
-          opacity: 0;
-        }
-      }
-      @keyframes Typewriter-cursor {
-        0% {
-          opacity: 0;
-        }
-        50% {
-          opacity: 1;
-        }
-        100% {
-          opacity: 0;
-        }
-      }
-    </style>
-    <style data-styles="leven-theme-skills-css" type="text/css">
-      #skill_5 .skill-percentage {
-        width: 90%;
-      }
-      #skill_6 .skill-percentage {
-        width: 100%;
-      }
-      #skill_7 .skill-percentage {
-        width: 90%;
-      }
-      #skill_8 .skill-percentage {
-        width: 80%;
-      }
-      #skill_1 .skill-percentage {
-        width: 80%;
-      }
-      #skill_2 .skill-percentage {
-        width: 60%;
-      }
-      #skill_3 .skill-percentage {
-        width: 70%;
-      }
-      #skill_4 .skill-percentage {
-        width: 60%;
-      }
-    </style>
-  </head>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>An Nguyen — Lead Full-Stack Engineer · .NET, React, Azure</title>
+  <meta name="description" content="Lead full-stack engineer with 13+ years building and modernizing .NET, React and Azure systems, and leading engineering teams." />
+  <meta name="author" content="An Nguyen" />
+  <meta property="og:title" content="An Nguyen — Lead Full-Stack Engineer" />
+  <meta property="og:description" content=".NET, React and Azure. 13+ years building, modernizing and leading." />
+  <meta property="og:image" content="./img/an_nguyen.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <style>
+    :root{--bg:#fff;--fg:#0f172a;--muted:#475569;--line:#e2e8f0;--card:#f8fafc;--accent:#2563eb;--accent-fg:#fff}
+    @media (prefers-color-scheme:dark){:root{--bg:#0b1020;--fg:#e5e7eb;--muted:#94a3b8;--line:#1e293b;--card:#111832;--accent:#60a5fa;--accent-fg:#0b1020}}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+    a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+    .wrap{max-width:920px;margin:0 auto;padding:0 20px}
+    nav{position:sticky;top:0;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:5}
+    nav .wrap{display:flex;justify-content:space-between;align-items:center;height:56px}
+    nav b{font-weight:800;letter-spacing:-.02em}
+    nav ul{display:flex;gap:20px;list-style:none;margin:0;padding:0;font-size:14px}
+    nav ul a{color:var(--muted)}
+    section{padding:64px 0 8px}
+    h1{font-size:clamp(2.2rem,6vw,3.4rem);line-height:1.1;letter-spacing:-.03em;margin:.2em 0}
+    h2{font-size:1.6rem;letter-spacing:-.02em;margin:0 0 24px}
+    h3{margin:0;font-size:1.08rem}
+    .mono{font-family:'JetBrains Mono',monospace;font-size:.85rem;color:var(--accent)}
+    .hero{display:grid;grid-template-columns:1fr 220px;gap:40px;align-items:center;padding-top:72px}
+    .hero img{width:220px;height:220px;object-fit:cover;border-radius:24px;border:1px solid var(--line)}
+    .lead{font-size:1.15rem;color:var(--muted);max-width:56ch}
+    .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+    .btn{display:inline-block;padding:11px 20px;border-radius:10px;font-weight:600;border:1px solid var(--line)}
+    .btn.p{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+    .btn:hover{text-decoration:none;opacity:.9}
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:40px}
+    .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+    .stat b{display:block;font-size:1.5rem;letter-spacing:-.02em}
+    .stat span{color:var(--muted);font-size:.85rem}
+    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+    .card p{margin:.5em 0 0;color:var(--muted);font-size:.95rem}
+    .tl{border-left:2px solid var(--line);margin-left:6px;padding-left:28px}
+    .job{position:relative;padding-bottom:32px}
+    .job::before{content:"";position:absolute;left:-36px;top:7px;width:14px;height:14px;border-radius:50%;background:var(--accent);border:3px solid var(--bg)}
+    .job .meta{color:var(--muted);font-size:.9rem}
+    .job ul{margin:.6em 0 0;padding-left:1.1em;color:var(--muted)}
+    .job li{margin:.25em 0}
+    ul.tags{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0;list-style:none}
+    ul.tags li{font-size:.78rem;padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted);margin:0}
+    .skills{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+    footer{padding:56px 0 64px;color:var(--muted);font-size:.9rem}
+    @media(max-width:720px){.hero{grid-template-columns:1fr}.hero img{width:140px;height:140px;order:-1}.stats{grid-template-columns:repeat(2,1fr)}.grid,.skills{grid-template-columns:1fr}nav ul{display:none}}
+  </style>
+</head>
+<body>
+  <nav><div class="wrap"><b>An Nguyen</b>
+    <ul><li><a href="#about">About</a></li><li><a href="#experience">Experience</a></li><li><a href="#work">Work</a></li><li><a href="#skills">Skills</a></li><li><a href="#contact">Contact</a></li></ul>
+  </div></nav>
 
-  <body class="page">
-    <div class="animated-bg"></div>
-
-    <!-- Loading animation -->
-    <div class="preloader" style="display: none">
-      <div class="preloader-animation">
-        <div class="preloader-spinner"></div>
-      </div>
-    </div>
-    <!-- /Loading animation -->
-
-    <!-- Scroll To Top Button -->
-    <div class="scroll-to-top hidden-btn">
-      <i class="lnr lnr-chevron-up"></i>
-    </div>
-    <!-- /Scroll To Top Button -->
-
-    <div class="page-scroll">
-      <div
-        id="page_container"
-        class="page-container bg-move-effect animated transition-flip-in-right"
-        data-animation="transition-flip-in-right"
-      >
-        <!-- Header -->
-        <header id="site_header" class="header">
-          <div class="header-content clearfix">
-            <!-- Text Logo -->
-            <div class="text-logo">
-              <a href="https://tommyannguyen.github.io/">
-                <div class="logo-symbol">AN</div>
-                <div class="logo-text">An <span>Nguyen</span></div>
-              </a>
-            </div>
-            <!-- /Text Logo -->
-          </div>
-        </header>
-        <!-- /Header -->
-
-        <div id="main" class="site-main">
-          <div id="main-content" class="single-page-content">
-            <div id="primary" class="content-area">
-              <div
-                id="content"
-                class="page-content site-content single-post"
-                role="main"
-              >
-                <!-- Home Page Top Part -->
-                <div class="row">
-                  <div class="col-xs-12 col-sm-12">
-                    <div class="home-content">
-                      <div class="row flex-v-align">
-                        <div class="col-sm-12 col-md-5 col-lg-5">
-                          <div class="home-photo">
-                            <div
-                              class="hp-inner"
-                              style="background-image: url(./img/an_nguyen.jpg)"
-                            ></div>
-                          </div>
-                        </div>
-
-                        <div class="col-sm-12 col-md-7 col-lg-7">
-                          <div class="home-text hp-left">
-                            <h4 id="role">
-                              <span class="Typewriter__wrapper"></span
-                              ><span class="Typewriter__cursor">|</span>
-                            </h4>
-                            <h1>An Nguyen</h1>
-                            <p>
-                              Hey there! I'm a software generalist who's
-                              successfully helped all from early-stage startups
-                              to publicly traded companies in VietNam in
-                              tackling their technological challenges and
-                              growing their business.
-                            </p>
-
-                            <div class="home-buttons">
-                              <a
-                                href="https://tommyannguyen.github.io/#contact"
-                                class="btn btn-primary"
-                                id="get-in-touch-btn"
-                                >Let's talk</a
-                              >
-                              <a
-                                href="https://www.linkedin.com/in/an-nguyen-4885287a"
-                                target="_blank"
-                                class="btn btn-secondary"
-                                >Connect in LinkedIn</a
-                              >
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <!-- Home Page Top Part -->
-
-                <!-- Services -->
-                <div class="row">
-                  <div class="col-xs-12 col-sm-12">
-                    <div class="p-50"></div>
-
-                    <div class="block-title">
-                      <h2>What I Do</h2>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="row">
-                  <div class="col-xs-12 col-sm-6">
-                    <div class="info-list-w-icon">
-                      <div class="info-block-w-icon">
-                        <div class="ci-icon">
-                          <i class="lnr lnr-keyboard"></i>
-                        </div>
-
-                        <div class="ci-text">
-                          <h4>Full-Stack Development</h4>
-                          <p>
-                            I work fluently with all aspects and layers of
-                            software engineering, from early prototyping to
-                            full-scale production use. Whether it's about
-                            business requirements, UI/UX, APIs, databases,
-                            backend or your fancy new micro-frontend, I'm
-                            confident I can help you. With years of hands-on
-                            experience architecting complex cloud and standalone
-                            applications I'm equipped to help with whatever you
-                            can throw at me.
-                          </p>
-                        </div>
-                      </div>
-
-                      <div class="info-block-w-icon">
-                        <div class="ci-icon">
-                          <i class="lnr lnr-bullhorn"></i>
-                        </div>
-
-                        <div class="ci-text">
-                          <h4>Audits &amp; Reviews</h4>
-                          <p>
-                            During my professional career I've done countless
-                            code reviews and quality audits to assess everything
-                            from small pieces of code to large enterprise
-                            systems. I have a great understanding of the most
-                            popular dotnet/JS frameworks, design patterns, object
-                            oriented and functional programming, distributed
-                            services, API design and many others.
-                          </p>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div class="col-xs-12 col-sm-6">
-                    <div class="info-list-w-icon">
-                      <div class="info-block-w-icon">
-                        <div class="ci-icon">
-                          <i class="lnr lnr-users"></i>
-                        </div>
-
-                        <div class="ci-text">
-                          <h4>Tech Lead</h4>
-                          <p>
-                            Need someone to lead your development or make sure
-                            that your technological foundation stays solid? Or
-                            maybe build a new team and hire the right people?
-                            I'm a highly enthusiastic person that has the
-                            required skills, experience and vision to make it
-                            happen.
-                          </p>
-                        </div>
-                      </div>
-
-                      <div class="info-block-w-icon">
-                        <div class="ci-icon">
-                          <i class="lnr lnr-store"></i>
-                        </div>
-
-                        <div class="ci-text">
-                          <h4>E-business</h4>
-                          <p>
-                            I've led the development of an eCommerce platform
-                            and I'm also familiar with NopCommerce, Grandnode.
-                            On top of that I have done a fair share of
-                            marketing, A/B testing, growth hacking and
-                            advertising on the way.
-                          </p>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <!-- /Services -->
-
-                <div class="p-50"></div>
-                <div class="row">
-                  <div class="col-xs-12 col-sm-6">
-                    <div class="block-title">
-                      <h2>Coding Skills</h2>
-                    </div>
-
-                    <div id="skills_2" class="skills-info skills-first-style">
-                      <!-- Skill 6 -->
-                      <div class="clearfix">
-                        <h4>Microsoft .NET / C#</h4>
-                        <div class="skill-value">16+ years</div>
-                      </div>
-                      <div
-                        id="skill_6"
-                        data-value="100"
-                        class="skill-container"
-                      >
-                        <div class="skill-percentage"></div>
-                      </div>
-                      <!-- /Skill 6 -->
-
-                      <!-- Skill 5 -->
-                      <div class="clearfix">
-                        <h4>Javascript</h4>
-                        <div class="skill-value">14+ years</div>
-                      </div>
-                      <div id="skill_5" data-value="90" class="skill-container">
-                        <div class="skill-percentage"></div>
-                      </div>
-                      <!-- /Skill 5 -->
-
-                      <!-- Skill 7 -->
-                      <div class="clearfix">
-                        <h4>Databases</h4>
-                        <div class="skill-value">16+ years</div>
-                      </div>
-                      <div id="skill_7" data-value="90" class="skill-container">
-                        <div class="skill-percentage"></div>
-                      </div>
-                      <!-- /Skill 7 -->
-
-                      <!-- Skill 8 -->
-                      <div class="clearfix">
-                        <h4>Azure</h4>
-                        <div class="skill-value">8+ years</div>
-                      </div>
-                      <div id="skill_8" data-value="80" class="skill-container">
-                        <div class="skill-percentage"></div>
-                      </div>
-                      <!-- /Skill 8 -->
-                    </div>
-                    <ul class="tags">
-                      <li><a>.NET Core</a></li>
-                      <li><a>C#</a></li>
-                      <li><a>React</a></li>
-                      <li><a>Azure</a></li>
-                      <li><a>TypeScript</a></li>
-                      <li><a>Node.js</a></li>
-                      <li><a>Next.js</a></li>
-                      <li><a>Serverless</a></li>
-                      <li><a>CSS</a></li>
-                      <li><a>Postgresql</a></li>
-                      <li><a>MongoDB</a></li>
-                      <li><a>SQL Server</a></li>
-                      <li><a>Microservices</a></li>
-                      <li><a>Elasticsearch</a></li>
-                      <li><a>GitLab</a></li>
-                      <li><a>Azure DevOps</a></li>
-                      <li><a>Event Sourcing</a></li>
-                      <li><a>REST</a></li>
-                      <li><a>GraphQL</a></li>
-                      <li><a>Docker</a></li>
-                      <li><a>Kubernetes</a></li>
-                    </ul>
-                    <div class="p-20"></div>
-                  </div>
-
-                  <div class="col-xs-12 col-sm-6">
-                    <div class="block-title">
-                      <h2>Other Skills</h2>
-                    </div>
-
-                    <div id="skills_1" class="skills-info skills-first-style">
-                      <!-- Skill 1 -->
-                      <div class="clearfix">
-                        <h4>Agile methodologies</h4>
-                        <div class="skill-value">5+ years</div>
-                      </div>
-
-                      <div id="skill_1" data-value="80" class="skill-container">
-                        <div class="skill-percentage"></div>
-                      </div>
-                      <!-- /Skill 1 -->
-
-                      <!-- Skill 2 -->
-                      <div class="clearfix">
-                        <h4>Product management</h4>
-                        <div class="skill-value">2+ years</div>
-                      </div>
-
-                      <div id="skill_2" data-value="60" class="skill-container">
-                        <div class="skill-percentage"></div>
-                      </div>
-                      <!-- /Skill 2 -->
-
-                      <!-- Skill 3 -->
-                      <div class="clearfix">
-                        <h4>Business development &amp; marketing</h4>
-                        <div class="skill-value">3+ years</div>
-                      </div>
-                      <div id="skill_3" data-value="70" class="skill-container">
-                        <div class="skill-percentage"></div>
-                      </div>
-                      <!-- Skill 3 -->
-
-                      <!-- Skill 4 -->
-                      <div class="clearfix">
-                        <h4>Leadership</h4>
-                        <div class="skill-value">6+ years</div>
-                      </div>
-                      <div id="skill_4" data-value="60" class="skill-container">
-                        <div class="skill-percentage"></div>
-                      </div>
-                      <!-- /Skill 4 -->
-                    </div>
-                    <ul class="tags">
-                      <li><a>Figma</a></li>
-                      <li><a>Material Design</a></li>
-                      <li><a>Recruiting</a></li>
-                      <li><a>Mentoring</a></li>
-                      <li><a>UI Design and Prototyping</a></li>
-                      <li><a>SEO</a></li>
-                      <li><a>Presentations</a></li>
-                    </ul>
-                  </div>
-                </div>
-                <!-- Example cases -->
-                <div class="row">
-                  <div class="col-xs-12 col-sm-12">
-                    <div class="p-50"></div>
-
-                    <div class="block-title">
-                      <h2>Some of my recent work</h2>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="row">
-                  <div class="col-xs-12 col-sm-6">
-                    <div class="info-list-w-icon">
-                      <div class="info-block-w-icon">
-                        <div class="ci-icon">
-                          <i class="lnr lnr-users"></i>
-                        </div>
-
-                        <div class="ci-text">
-                          <h4>Business-critical modernization</h4>
-                          <p>
-                            Together with a talented team, took care of
-                            modernizing the most business-critical parts of a
-                            tech stack for a publicly traded company. My role
-                            included tasks in design, devops, backend
-                            development and coaching the team forward using
-                            agile methodologies.
-                          </p>
-                          <ul class="tags">
-                            <li><a>Azure</a></li>
-                            <li><a>dotnet</a></li>
-                            <li><a>Serverless</a></li>
-                            <li><a>Typescript</a></li>
-                            <li><a>Elasticsearch</a></li>
-                            <li><a>Scrum</a></li>
-                            <li><a>Kanban</a></li>
-                            <li><a>Azure DevOps</a></li>
-                          </ul>
-                        </div>
-                      </div>
-
-                      <div class="info-block-w-icon">
-                        <div class="ci-icon">
-                          <i class="lnr lnr-users"></i>
-                        </div>
-
-                        <div class="ci-text">
-                          <h4>Development team lead</h4>
-                          <p>
-                            I have worked as a lead developer as well as a
-                            supervisor and team leader for a team of 3-5
-                            developers. As a team lead I have been involved in
-                            strategical business decisions, prioritization,
-                            backlog management and recruitment. I have
-                            consistently received high evaluations from my team
-                            e.g. for fairness, expertise and trust towards
-                            others.
-                          </p>
-                          <ul class="tags">
-                            <li><a>Prioritization</a></li>
-                            <li><a>Specification</a></li>
-                            <li><a>Recruitment</a></li>
-                            <li><a>Team Building</a></li>
-                            <li><a>Agile</a></li>
-                          </ul>
-                        </div>
-                      </div>
-
-                      <div class="info-block-w-icon">
-                        <div class="ci-icon">
-                          <i class="lnr lnr-sync"></i>
-                        </div>
-
-                        <div class="ci-text">
-                          <h4>Order automation and management</h4>
-                          <p>
-                            I built an order automation and management system
-                            for a startup company. It has been in production use
-                            for several years and has proved it's robustness by
-                            processing over 180k tenant's users so far. The sytem
-                            consists of a cloud service with back- and frontends
-                            and multiple 3rd party integrations.
-                          </p>
-                          <ul class="tags">
-                            <li><a>C#</a></li>
-                            <li><a>.NET Core</a></li>
-                            <li><a>TypeScript</a></li>
-                            <li><a>Reactjs</a></li>
-                            <li><a>Microsoft Azure</a></li>
-                            <li><a>SQL Server</a></li>
-                          </ul>
-                        </div>
-                      </div>
-
-                      <div class="info-block-w-icon">
-                        <div class="ci-icon">
-                          <i class="lnr lnr-store"></i>
-                        </div>
-
-                        <div class="ci-text">
-                          <h4>Custom eCommerce platform</h4>
-                          <p>
-                            I've been part of the team that designed and
-                            developed a custom eCommerce platform. The platform
-                            had unique requirements related to subscription
-                            management, scalability and peformance. It runs a
-                            load balanced .NET core backend in Docker Swarm with
-                            a static React frontend, dotnet backend.
-                          </p>
-                          <ul class="tags">
-                            <li><a>React</a></li>
-                            <li><a>TypeScript</a></li>
-                            <li><a>C#</a></li>
-                            <li><a>.NET Core</a></li>
-                            <li><a>MongoDB</a></li>
-                            <li><a>Event Sourcing</a></li>
-                            <li><a>CQRS</a></li>
-                            <li><a>Figma</a></li>
-                          </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div class="col-xs-12 col-sm-6">
-                    <div class="info-list-w-icon">
-                      <div class="info-block-w-icon">
-                        <div class="ci-icon">
-                          <i class="lnr lnr-drop"></i>
-                        </div>
-
-                        <div class="ci-text">
-                          <h4>Clinical test analysis</h4>
-                          <p>
-                            I had the main responsibility for developing a
-                            software to analyze the results of a PCR
-                            (laboratory) test for an international company with
-                            multi-billion dollar valuation. Work required
-                            understanding of a complex domain and adhering to
-                            strict quality guidelines and schedules.
-                          </p>
-                          <ul class="tags">
-                            <li><a>C#</a></li>
-                            <li><a>.NET Core</a></li>
-                            <li><a>Postgre SQL</a></li>
-                          </ul>
-                        </div>
-                      </div>
-
-                      <div class="info-block-w-icon">
-                        <div class="ci-icon">
-                          <i class="lnr lnr-layers"></i>
-                        </div>
-
-                        <div class="ci-text">
-                          <h4>Technological consultance &amp; training</h4>
-                          <p>
-                            I consulted and held a training for a development
-                            team of a publicly traded company. The
-                            training was mostly related to the choice of their
-                            frontend framework. This required clear
-                            communication and presentation skills in addition to
-                            deep technical knowledge and understanding their
-                            specific business goals.
-                          </p>
-                          <ul class="tags">
-                            <li><a>JavaScript</a></li>
-                            <li><a>React</a></li>
-                            <li><a>Angular</a></li>
-                          </ul>
-                        </div>
-                      </div>
-
-                      <div class="info-block-w-icon">
-                        <div class="ci-icon">
-                          <i class="lnr lnr-pointer-right"></i>
-                        </div>
-
-                        <div class="ci-text">
-                          <h4>POS application</h4>
-                          <p>
-                            I was responsible for developing a point-of-sales
-                            application in React for a bank which
-                            required a good understanding of usability and data
-                            security among others. The application handled 1000+
-                            sales per week.
-                          </p>
-                          <ul class="tags">
-                            <li><a>React</a></li>
-                            <li><a>FinTech</a></li>
-                          </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <!-- /Example cases -->
-
-                <div class="p-50"></div>
-                <div class="row">
-                  <div class="col-xs-12 col-sm-12">
-         
-                    <div class="row">
-                      <a id="contact"></a>
-                      <div class="col-xs-12">
-                        <div class="block-title">
-                          <h2>Contact</h2>
-                        </div>
-                        <p>
-                          Ready to connect? Let's figure out together how I can
-                          help you 🚀
-                        </p>
-                      </div>
-                    </div>
-                    <div class="p-20"></div>
-                    <div class="row">
-                      <div class="info-block-w-icon col-xs-12 col-sm-4">
-                        <div class="ci-icon">
-                          <i class="linecons linecons-mail"></i>
-                        </div>
-                        <div class="ci-text">
-                          <h4>tommy.an.nguyen@gmail.com</h4>
-                          <p>
-                            I prefer emails and usually reply swiftly.
-                          </p>
-                        </div>
-                      </div>
-                      <div class="info-block-w-icon col-xs-12 col-sm-4">
-                        <div class="ci-icon">
-                          <i class="linecons linecons-phone"></i>
-                        </div>
-                        <div class="ci-text">
-                          <h4>+64 09.36.37.75.72</h4>
-                          <p>
-                            I'm usually best reached over email but please call
-                            or text me if your case is urgent.
-                          </p>
-                        </div>
-                      </div>
-
-                      <div class="info-block-w-icon col-xs-12 col-sm-4">
-                        <div class="ci-icon">
-                          <i class="linecons linecons-location"></i>
-                        </div>
-                        <div class="ci-text">
-                          <h4>Work</h4>
-                          <p>
-                            I'm happy to work Hybrid or remote but prefer to
-                            meet face-to-face at least once in a while.
-                          </p>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="p-100"></div>
-                  </div>
-                </div>
-                <script src="./jquery-3.5.1.min.js"></script>
-                <script src="./core.js"></script>
-                <script src="./bootstrap.min.js"></script>
-                <script src="./owl.carousel.min.js"></script>
-                <script src="./main.js"></script>
-              </div>
-            </div>
-          </div>
+  <main class="wrap">
+    <header class="hero" id="about">
+      <div>
+        <div class="mono">Lead Full-Stack Engineer</div>
+        <h1>I build and modernize business-critical software.</h1>
+        <p class="lead">13+ years across .NET, React and Azure. I've worked with startups and large organizations in Vietnam and Australia, turning complex problems into reliable systems and helping teams ship them.</p>
+        <div class="btns">
+          <a class="btn p" href="#contact">Let's talk</a>
+          <a class="btn" href="https://www.linkedin.com/in/an-nguyen-4885287a" target="_blank" rel="noopener">LinkedIn</a>
         </div>
       </div>
+      <img src="./img/an_nguyen.jpg" alt="Portrait of An Nguyen" />
+    </header>
+
+    <div class="stats">
+      <div class="stat"><b>13+</b><span>years with .NET</span></div>
+      <div class="stat"><b>2</b><span>countries worked in</span></div>
+      <div class="stat"><b>180k+</b><span>users on an automation platform I built</span></div>
+      <div class="stat"><b>Lead</b><span>engineer &amp; mentor</span></div>
     </div>
-  </body>
+
+    <section id="experience">
+      <h2>Experience</h2>
+      <div class="tl">
+        <div class="job">
+          <h3>Software Engineer — Syncly Graphic</h3>
+          <div class="meta">Mar 2023 – Jun 2025 · Australia</div>
+          <!-- TODO(An): add 3-4 real bullets with results and numbers -->
+          <ul>
+            <li>Full-stack product engineering across backend, front end and cloud.</li>
+          </ul>
+          <ul class="tags"><li>.NET</li><li>C#</li><li>React</li><li>TypeScript</li><li>Azure</li></ul>
+        </div>
+        <div class="job">
+          <h3>Senior Full-Stack .NET Developer / Technical Leader — DSI</h3>
+          <div class="meta">May 2017 – 2023 · Vietnam</div>
+          <!-- TODO(An): confirm end date, team size, key results -->
+          <ul>
+            <li>Led development of .NET systems and guided the team on architecture, code review and delivery.</li>
+            <li>Modernized legacy ASP.NET MVC applications toward .NET Core and Azure.</li>
+            <li>Mentored developers, took part in recruiting and agile planning.</li>
+          </ul>
+          <ul class="tags"><li>ASP.NET MVC</li><li>.NET Core</li><li>SQL Server</li><li>Azure</li><li>Agile</li></ul>
+        </div>
+        <div class="job">
+          <h3>.NET Developer — earlier roles</h3>
+          <div class="meta">~2012 – 2017 · Vietnam</div>
+          <!-- TODO(An): add company names and roles from LinkedIn -->
+          <ul>
+            <li>Built web applications on ASP.NET MVC 5 with SQL Server and JavaScript.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="work">
+      <h2>Selected work</h2>
+      <div class="grid">
+        <div class="card"><h3>Business-critical modernization</h3><p>Modernized core parts of a large company's stack with a team: design, DevOps, backend, and agile coaching.</p>
+          <ul class="tags"><li>Azure</li><li>.NET</li><li>Serverless</li><li>Elasticsearch</li></ul></div>
+        <div class="card"><h3>Order automation platform</h3><p>Cloud system with back end, front end and third-party integrations, in production for years and serving 180k+ tenant users.</p>
+          <ul class="tags"><li>.NET Core</li><li>React</li><li>SQL Server</li></ul></div>
+        <div class="card"><h3>Custom eCommerce platform</h3><p>Subscription-heavy platform built for scale: load-balanced .NET Core in Docker Swarm, static React front end, event sourcing and CQRS.</p>
+          <ul class="tags"><li>React</li><li>MongoDB</li><li>CQRS</li></ul></div>
+        <div class="card"><h3>Team leadership</h3><p>Lead developer for a team of 3–5: prioritization, backlog, hiring and mentoring.</p>
+          <ul class="tags"><li>Agile</li><li>Hiring</li><li>Mentoring</li></ul></div>
+      </div>
+      <!-- TODO(An): confirm these projects are yours; add clinical/POS/consulting items only if real -->
+    </section>
+
+    <section id="skills">
+      <h2>Skills</h2>
+      <div class="skills">
+        <div class="card"><h3>Backend &amp; cloud</h3><ul class="tags"><li>C#</li><li>.NET Core</li><li>Azure</li><li>Serverless</li><li>Microservices</li><li>REST</li><li>GraphQL</li><li>Event Sourcing</li><li>Docker</li><li>Kubernetes</li></ul></div>
+        <div class="card"><h3>Front end</h3><ul class="tags"><li>React</li><li>Next.js</li><li>TypeScript</li><li>JavaScript</li><li>Node.js</li><li>CSS</li><li>Figma</li></ul></div>
+        <div class="card"><h3>Data</h3><ul class="tags"><li>SQL Server</li><li>PostgreSQL</li><li>MongoDB</li><li>Elasticsearch</li></ul></div>
+        <div class="card"><h3>Leadership &amp; delivery</h3><ul class="tags"><li>Tech lead</li><li>Code review</li><li>Mentoring</li><li>Recruiting</li><li>Azure DevOps</li><li>GitLab</li><li>Scrum / Kanban</li></ul></div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <p class="lead">Open to lead and senior full-stack roles and consulting, remote or hybrid.</p>
+      <div class="btns">
+        <a class="btn p" href="mailto:tommy.an.nguyen@gmail.com">tommy.an.nguyen@gmail.com</a>
+        <a class="btn" href="https://www.linkedin.com/in/an-nguyen-4885287a" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap">© <script>document.write(new Date().getFullYear())</script> An Nguyen</div></footer>
+</body>
 </html>
