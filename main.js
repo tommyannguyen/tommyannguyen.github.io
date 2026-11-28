@@ -12,13 +12,13 @@
 
     typewriter
       .pauseFor(2000)
-      .typeString("Full-Stack Web Developer")
+      .typeString("Lead Full-Stack Engineer")
       .pauseFor(2000)
       .deleteAll(10)
       .typeString("Team Lead")
       .pauseFor(2000)
       .deleteAll(10)
-      .typeString("Software Generalist")
+      .typeString(".NET & React Specialist")
       .pauseFor(2000)
       .deleteAll(10)
       .typeString("Entrepreneur")
